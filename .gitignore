@@ -1,0 +1,3 @@
+Output/
+Extension/*.json.generated
+__pycache__/

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>RustBlock</title>
+<style>
+*{box-sizing:border-box}
+body{width:324px;margin:0;padding:18px;background:#102522;color:#f2faf6;font:14px/1.45 'Segoe UI','Microsoft YaHei',sans-serif}
+header,label,.item{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:20px;font-weight:700}
+#status{font-size:12px;color:#92ecc2}
+#host{font-size:17px;overflow-wrap:anywhere;margin:16px 0 12px}
+button{padding:10px;border:0;background:#97efc7;color:#0c3026;border-radius:8px;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+#toggle{width:100%}
+button:disabled{opacity:.55;cursor:default}
+small,#note{display:block;margin:6px 0 0;color:#bed0ca;font-size:12px}
+#note{color:#ffd9a4}
+label,summary{cursor:pointer;font-weight:600}
+input{accent-color:#97efc7;width:18px;height:18px}
+section,details{border-top:1px solid #34504a;margin-top:15px;padding-top:12px}
+.item{margin-top:8px;overflow-wrap:anywhere}
+.item button{flex:none;background:#24463d;color:#aafad6;padding:5px 8px}
+#sites{max-height:130px;overflow:auto}
+#info{white-space:pre-line}
+</style>
+<header>RustBlock<span id="status"></span></header>
+<div id="host"></div>
+<button id="toggle" disabled></button>
+<small id="scope"></small>
+<div role="status" id="note"></div>
+<section>
+<label><span id="label"></span><input type="checkbox" id="extra" disabled></label>
+<small id="about"></small>
+</section>
+<details><summary id="summary"></summary><div id="sites"></div></details>
+<details><summary id="version"></summary><small id="info"></small></details>
+<script src="popup.js"></script>
+</html>

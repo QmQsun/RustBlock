@@ -1,0 +1,22 @@
+[
+  "cdn.example.test/js/addresses.js",
+  "news.example.test/assets/admin.js",
+  "news.example.test/static/js/loads.js",
+  "news.example.test/ads/settings.js",
+  "news.example.test/js/ads-manager.js",
+  "static.example.test/js/adapter.js",
+  "cdn.example.test/js/adsorption.js",
+  "news.example.test/v1/dashboard.js",
+  "assets.example.test/ads/banner.json",
+  "news.example.test/js/admission.js",
+  "cdn.tailwindcss.com/3.4.1",
+  "cdn.mathjax.org/mathjax/latest/MathJax.js",
+  "cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js",
+  "cdn.quilljs.com/1.3.6/quill.js",
+  "cdn.socket.io/4.7.5/socket.io.min.js",
+  "code.jquery.com/jquery-3.7.1.min.js",
+  "maps.googleapis.com/maps/api/js",
+  "challenges.cloudflare.com/turnstile/v0/api.js",
+  "cdn.staticfile.org/vue/3.2.0/vue.global.js",
+  "cdn.polyfill-example.test/polyfills.js"
+]

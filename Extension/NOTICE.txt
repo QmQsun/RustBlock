@@ -1,0 +1,15 @@
+Network data derived and modified from EasyList, EasyPrivacy and EasyList China.
+Source and attribution: The EasyList authors (https://easylist.to/).
+List versions, download links and SHA-256 digests are recorded in lists.json.
+Changes: selected network filters, translated syntax to Edge declarativeNetRequest,
+combined domains and removed duplicate entries. Unsupported syntax omitted.
+Data distributed under CC BY-SA 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+https://easylist.to/pages/licence.html
+
+The separate light.json is derived from HaGeZi Multi LIGHT by HaGeZi
+(https://github.com/hagezi/dns-blocklists). Distributed under GNU GPL v3,
+see GPL-3.0.txt. Modified 2026-12-21: third-party requests only, duplicate
+domains removed, grouped into native network conditions. See lists.json
+for the source URL and digest. The release includes source and build tools
+in the accompanying RustBlock-0.3.0-Source.zip.

@@ -1,0 +1,9 @@
+! Limit generic advertising host patterns to third-party scripts.
+/ads/banner.js^$script,third-party
+/js/ads.js^$script
+/ad.js^$script,third-party
+/ads.js^$script,third-party
+/ads/adserver.js^$script,third-party
+/ads/adsbygoogle.js^$script,third-party
+/js/adserver.js^$script,third-party
+/js/advertising.js^$script,third-party

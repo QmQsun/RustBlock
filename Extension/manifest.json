@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "RustBlock",
+  "version": "0.3.0",
+  "description": "Local English and Chinese network filtering. No telemetry or remote code.",
+  "permissions": ["declarativeNetRequest", "activeTab"],
+  "action": {"default_popup": "popup.html", "default_title": "RustBlock"},
+  "declarative_net_request": {
+    "rule_resources": [{"id":"network","enabled":true,"path":"network.json"},
+                       {"id":"light","enabled":true,"path":"light.json"}]
+  }
+}
