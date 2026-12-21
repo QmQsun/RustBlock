@@ -1,12 +1,12 @@
-# RustBlock
+# <img src="Extension/icon48.png" width="36" alt=""> RustBlock
 
-[Download v0.3.1](https://github.com/QmQsun/RustBlock/releases/download/v0.3.1/RustBlock-0.3.1.zip) · [Installation guide](#install) · [Releases](https://github.com/QmQsun/RustBlock/releases)
+[Download v0.3.2](https://github.com/QmQsun/RustBlock/releases/download/v0.3.2/RustBlock-0.3.2.zip) · [Installation guide](#install) · [Releases](https://github.com/QmQsun/RustBlock/releases)
 
 RustBlock is a local network filter for desktop **Chrome and Microsoft Edge**. Rust compiles filter lists at build time. The browser's Manifest V3 rules engine handles requests. There is no background worker, page injection, telemetry or remote code.
 
 ## Install
 
-1. Download [RustBlock-0.3.1.zip](https://github.com/QmQsun/RustBlock/releases/download/v0.3.1/RustBlock-0.3.1.zip) and extract it to a folder you plan to keep. This package is ready to use. You only need Rust if you want to build from source.
+1. Download [RustBlock-0.3.2.zip](https://github.com/QmQsun/RustBlock/releases/download/v0.3.2/RustBlock-0.3.2.zip) and extract it to a folder you plan to keep. This package is ready to use. You only need Rust if you want to build from source.
 2. In Chrome, enter `chrome://extensions/` in the address bar. In Edge, enter `edge://extensions/`. Turn on **Developer mode**.
 3. Click **Load unpacked** and select the extracted folder containing `manifest.json`. Pin RustBlock and reload any open pages you want to filter.
 
@@ -44,7 +44,7 @@ Use Python 3.11+, curl and rustc with Rust 2021 edition support. No third-party 
 python Tools/build.py
 ```
 
-This downloads current rules, runs the Rust tests and creates `Output/RustBlock/` and `Output/RustBlock.zip`. For the release's exact list snapshots, extract **RustBlock-0.3.1-Source.zip** from Releases and run `python Tools/build.py --offline` there. Source digests are in the extension's `lists.json`.
+This downloads current rules, runs the Rust tests and creates `Output/RustBlock/` and `Output/RustBlock.zip`. For the release's exact list snapshots, extract **RustBlock-0.3.2-Source.zip** from Releases and run `python Tools/build.py --offline` there. Source digests are in the extension's `lists.json`.
 
 The optional browser test uses Python Playwright and cryptography, plus installed desktop browsers. Run `python Tests/popup.py chrome msedge` or give just one browser name. It uses temporary profiles and locally served synthetic responses. It checks the unmodified package, then exercises the popup with a test-only worker and tabs permission to simulate toolbar access. Verified on Windows with Chrome 159 and Edge 159. These checks do not measure live-site compatibility.
 

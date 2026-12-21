@@ -41,6 +41,7 @@ assert 1000 < len(rules) + len(json.loads((out/'light.json').read_bytes())) <= 3
 dst = out/'RustBlock'
 dst.mkdir(exist_ok=True)
 files = ['manifest.json','popup.html','popup.js','NOTICE.txt','GPL-3.0.txt']
+files.extend(json.loads(Path('Extension/manifest.json').read_bytes())['icons'].values())
 for name in files:
     shutil.copy(Path('Extension')/name,dst)
 if support:

@@ -1,10 +1,15 @@
 {
   "manifest_version": 3,
   "name": "RustBlock",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Local English and Chinese network filtering. No telemetry or remote code.",
   "permissions": ["declarativeNetRequest", "activeTab"],
-  "action": {"default_popup": "popup.html", "default_title": "RustBlock"},
+  "icons": {"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"},
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RustBlock",
+    "default_icon": {"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"}
+  },
   "declarative_net_request": {
     "rule_resources": [{"id":"network","enabled":true,"path":"network.json"},
                        {"id":"light","enabled":true,"path":"light.json"}]
