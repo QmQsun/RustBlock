@@ -21,6 +21,9 @@ section,details{border-top:1px solid #34504a;margin-top:15px;padding-top:12px}
 .item button{flex:none;background:#24463d;color:#aafad6;padding:5px 8px}
 #sites{max-height:130px;overflow:auto}
 #info{white-space:pre-line}
+#support{text-align:center}
+#support button{background:#21443c;border:1px solid #527f71;color:#b5f5d6;width:100%}
+#support button:hover,#support button:focus-visible{background:#30584e}
 </style>
 <header>RustBlock<span id="status"></span></header>
 <div id="host"></div>
@@ -33,5 +36,9 @@ section,details{border-top:1px solid #34504a;margin-top:15px;padding-top:12px}
 </section>
 <details><summary id="summary"></summary><div id="sites"></div></details>
 <details><summary id="version"></summary><small id="info"></small></details>
+<section id="support" hidden>
+  <button id="sponsor" aria-describedby="optional"></button>
+  <small id="optional"></small>
+</section>
 <script src="popup.js"></script>
 </html>

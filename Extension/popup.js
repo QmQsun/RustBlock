@@ -7,6 +7,14 @@ el('label').textContent = t('Extra tracker blocking', '加强追踪拦截');
 el('about').textContent = t('Applies on all sites. Turn off the extra list if a page breaks. Core filtering stays on.',
     '全局设置。页面异常时可先关闭补充规则，保留基础过滤。');
 el('version').textContent = t('Filter lists', '过滤清单') + ' · v' + chrome.runtime.getManifest().version;
+// The build supplies a public PayPal link unless disabled by the builder.
+const supportUrl = '';
+if (supportUrl) {
+  el('sponsor').textContent = t('Support RustBlock via PayPal ↗', '通过 PayPal 赞助 RustBlock ↗');
+  el('optional').textContent = t('Optional. All features are free.', '自愿赞助，所有功能均免费。');
+  el('sponsor').onclick = () => window.open(supportUrl, '_blank', 'noopener,noreferrer');
+  el('support').hidden = false;
+}
 const reload = t('Reload affected pages to apply.', '刷新相关页面后生效。');
 const error = t('Could not apply settings. Reopen RustBlock and try again.', '设置失败，请重新打开扩展重试。');
 

@@ -2,9 +2,9 @@
 from fixture import out, url, pin, hosts, server, sync_playwright, json, cases
 import sys, zipfile, tempfile
 
-def check(pw, channel, folder, popup_test):
+def check(pw, channel, folder, popup_test, package=out/"RustBlock.zip", capture=None):
     extension = folder/'Package'
-    with zipfile.ZipFile(out/'RustBlock.zip') as archive:
+    with zipfile.ZipFile(package) as archive:
         archive.extractall(extension)
     if popup_test:
         # A background tab has no toolbar gesture. Only this test copy gets tabs access.
@@ -41,6 +41,22 @@ def check(pw, channel, folder, popup_test):
             p.reload()
             return sorted(p.evaluate('hits'))
         popup.locator('#toggle:enabled').wait_for(state="attached")
+        if popup.locator('#sponsor').is_visible():
+            # Intercept the outbound request locally, including on the first navigation.
+            requests = []
+            def intercept(route):
+                requests.append((route.request.url,route.request.headers.get('referer')))
+                route.fulfill(status=200,content_type="text/html",body="<title>Offline check</title>")
+            c.route("https://paypal.me/**",intercept)
+            with c.expect_page(timeout=5000) as tab:
+                popup.locator('#sponsor').click()
+            tab.value.wait_for_load_state()
+            assert requests == [('https://paypal.me/znsun',None)]
+            assert tab.value.evaluate("window.opener === null")
+            tab.value.close()
+            print(channel, 'verified isolated PayPal link')
+        if capture:
+            capture(popup)
         assert click('#extra') != initial
         assert w.evaluate("()=>chrome.declarativeNetRequest.getEnabledRulesets()")==['network']
         assert click('#extra') == initial
@@ -54,10 +70,11 @@ def check(pw, channel, folder, popup_test):
     finally:
         c.close()
 
-with sync_playwright() as pw:
-    for channel in sys.argv[1:] or ['msedge','chrome']:
-        results=[]
-        for test in (False,True):
-            with tempfile.TemporaryDirectory(dir=out,ignore_cleanup_errors=True) as root:
-                results.append(check(pw,channel,out/root,test))
-        assert results[0]==results[1]
+if __name__ == "__main__":
+    with sync_playwright() as pw:
+        for channel in sys.argv[1:] or ['msedge','chrome']:
+            results=[]
+            for test in (False,True):
+                with tempfile.TemporaryDirectory(dir=out,ignore_cleanup_errors=True) as root:
+                    results.append(check(pw,channel,out/root,test))
+            assert results[0]==results[1]

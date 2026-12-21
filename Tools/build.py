@@ -1,6 +1,13 @@
 """Run from the project root. Python 3.11+, rustc 2021 edition."""
-import json, hashlib, re, subprocess, shutil, sys, zipfile
+import json, hashlib, os, re, subprocess, shutil, sys, zipfile
 from pathlib import Path
+
+support = os.environ.get('RUSTBLOCK_PAYPAL_URL', 'https://paypal.me/znsun').strip()
+if support and not re.fullmatch(
+    r'https://(?:paypal\.me/[a-zA-Z0-9]{1,20}|www\.paypal\.com/(?:paypalme/[a-zA-Z0-9]{1,20}|ncp/payment/[A-Z0-9]+|donate/\?hosted_button_id=[A-Z0-9]+))/?',
+    support
+):
+    sys.exit('Expected a public HTTPS PayPal link without an email address or tracking parameters.')
 
 out = Path('Output')
 out.mkdir(exist_ok=True)
@@ -36,6 +43,13 @@ dst.mkdir(exist_ok=True)
 files = ['manifest.json','popup.html','popup.js','NOTICE.txt','GPL-3.0.txt']
 for name in files:
     shutil.copy(Path('Extension')/name,dst)
+if support:
+    popup = dst/'popup.js'
+    js = popup.read_text(encoding='utf8')
+    marker = "const supportUrl = '';"
+    if js.count(marker) != 1:
+        sys.exit('Missing PayPal link placeholder.')
+    popup.write_text(js.replace(marker, f'const supportUrl = {json.dumps(support)};'),encoding='utf8')
 shutil.copy('LICENSE',dst)
 shutil.copy(out/'network.json',dst)
 covered = {h for rule in rules for h in rule['condition'].get('requestDomains', [])}
